@@ -1,0 +1,35 @@
+name: Android
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      YUNX_USE_MIRROR: 'false'
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare SDK
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Test and assemble
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease --stacktrace
+      - name: Check the release package
+        run: |
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/android-info"
+          grep -F "package: name='io.github.aqq567267lab.saltfish'" "$RUNNER_TEMP/android-info"
+          grep -F "application-label:'咸鱼快传'" "$RUNNER_TEMP/android-info"

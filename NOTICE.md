@@ -15,3 +15,7 @@ Copyright (C) 2026 tidain。原项目和第三方组件、图标、商标的权�
 - 调整 Windows 打包脚本，补充构建验证、首次提示和分卷续传测试。
 
 本修改版采用 GNU Affero General Public License v3.0。接收者可按许可复制、修改与再分发。在适用法律允许的范围内，本软件不附带任何担保。详见 [LICENSE](LICENSE) 和 [上游声明](docs/DISCLAIMER.md)。
+
+## Android v1.3.6
+
+Copyright (C) 2026 CYQawa 及其他贡献者。基于 [CYQawa/YunX](https://github.com/CYQawa/YunX/tree/ae85eb0354f12835edeb3ed219dff316bfadeb43) 独立开发。2026 年 12 月 27 日修改应用标识、主题、界面、数据库迁移、连接调度、续传判断、更新来源及支持入口。详见 [Android 说明](android/README.md) 和 [Android 许可证](android/LICENSE)。

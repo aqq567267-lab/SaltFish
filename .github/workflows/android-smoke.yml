@@ -1,0 +1,52 @@
+name: Android release smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published Android tag (for example v1.3.6)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Download the signed release and check its signature
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*-Android.apk'
+          mv SaltFish-*-Android.apk app.apk
+          sdkmanager "build-tools;35.0.0" "system-images;android-34;default;x86_64" "emulator" "platform-tools"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app.apk | tee signature.txt
+          grep -Fi '0ad6ae97886e6cf71a219b90c52110541d257b4f7bfa60502f4470035dcf5949' signature.txt
+      - name: Start Android 14 and launch the installed APK
+        run: |
+          sudo chown "$(id -u)" /dev/kvm
+          echo no | avdmanager create avd -n SaltTest -k 'system-images;android-34;default;x86_64' -d pixel_5
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          emulator -avd SaltTest -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -no-metrics > emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 240 adb wait-for-device || { tail -n 50 emulator.log; exit 1; }
+          timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install app.apk
+          package=io.github.aqq567267lab.saltfish
+          adb shell am start -W -n "$package/com.yunx.app.MainActivity" | tee launch.txt
+          grep -F 'Status: ok' launch.txt
+          sleep 14
+          adb logcat -b crash -d
+          adb shell pidof "$package"
+          adb shell dumpsys activity activities > activities.txt
+          grep -E 'topResumedActivity|mResumedActivity' activities.txt | grep -F "$package/com.yunx.app.MainActivity"
+          adb exec-out screencap -p > android-launch.png
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: android-launch
+          path: android-launch.png
+          retention-days: 3
