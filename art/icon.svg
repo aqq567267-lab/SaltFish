@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3ff92"/><stop offset="1" stop-color="#8be373"/></linearGradient></defs><rect x="1" y="1" width="158" height="158" rx="45" fill="url(#leaf)"/><g transform="translate(11 20) scale(.99)">
+<path d="M9 48Q5 46 10 43L123 5Q129 3 127 9L94 109Q93 113 89 110L59 83L41 99Q38 102 38 97L38 61Z" fill="#113F32"/>
+<path d="M38 61L127 5L55 73L41 99Q38 102 38 97Z" fill="#4e9751"/>
+<path d="M41 99L55 73L69 84L58 84Z" fill="#286246"/>
+<path d="M55 73L127 5L94 108Q93 113 89 110Z" fill="#195839"/>
+<path d="M55 73L127 5L87 86Z" fill="#20654B"/>
+</g></svg>
