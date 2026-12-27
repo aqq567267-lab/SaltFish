@@ -21,13 +21,13 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*-Android.apk'
           mv SaltFish-*-Android.apk app.apk
-          sdkmanager "build-tools;35.0.0" "system-images;android-34;default;x86_64" "emulator" "platform-tools"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "system-images;android-34;default;x86_64" "emulator" "platform-tools"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs app.apk | tee signature.txt
           grep -Fi '0ad6ae97886e6cf71a219b90c52110541d257b4f7bfa60502f4470035dcf5949' signature.txt
       - name: Start Android 14 and launch the installed APK
         run: |
           sudo chown "$(id -u)" /dev/kvm
-          echo no | avdmanager create avd -n SaltTest -k 'system-images;android-34;default;x86_64' -d pixel_5
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n SaltTest -k 'system-images;android-34;default;x86_64' -d pixel_5
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           emulator -avd SaltTest -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -no-metrics > emulator.log 2>&1 &
           trap 'adb emu kill || true' EXIT
