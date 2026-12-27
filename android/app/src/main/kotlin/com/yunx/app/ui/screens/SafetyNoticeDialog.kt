@@ -108,7 +108,7 @@ fun SafetyNoticeDialog() {
                     color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
-                        text = TextCipher.dOfficial,
+                        text = "咸鱼快传 · 独立修改版",
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -120,7 +120,7 @@ fun SafetyNoticeDialog() {
         text = {
             Column {
                 Text(
-                    text = TextCipher.dBody,
+                    text = "咸鱼快传免费开源，由本分支独立维护，并非上游官方版本。任何付款都不是下载或提速的条件。如遇强制收费，请停止操作并核对下方项目地址。",
                     style = MaterialTheme.typography.bodyMedium,
                     lineHeight = 22.sp
                 )
@@ -130,7 +130,7 @@ fun SafetyNoticeDialog() {
                     color = MaterialTheme.colorScheme.surfaceContainerLow
                 ) {
                     Text(
-                        text = TextCipher.dUrl,
+                        text = com.yunx.app.util.AppLinks.GITHUB_REPO,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -169,7 +169,7 @@ fun SafetyNoticeDialog() {
 private fun isAcknowledged(context: Context): Boolean {
     return runCatching {
         context.getSharedPreferences("yunx_settings", Context.MODE_PRIVATE)
-            .getBoolean(TextCipher.pNoticeFlag, false)
+            .getBoolean("saltfish_notice_v1", false)
     }.getOrDefault(false)
 }
 
@@ -177,7 +177,7 @@ private fun acknowledge(context: Context) {
     runCatching {
         context.getSharedPreferences("yunx_settings", Context.MODE_PRIVATE)
             .edit()
-            .putBoolean(TextCipher.pNoticeFlag, true)
+            .putBoolean("saltfish_notice_v1", true)
             .apply()
     }
 }
@@ -185,7 +185,7 @@ private fun acknowledge(context: Context) {
 private fun copyUrl(context: Context) {
     runCatching {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText(TextCipher.dUrl, TextCipher.dUrl))
+        cm.setPrimaryClip(ClipData.newPlainText(com.yunx.app.util.AppLinks.GITHUB_REPO, com.yunx.app.util.AppLinks.GITHUB_REPO))
         Toast.makeText(context, TextCipher.dCopied, Toast.LENGTH_SHORT).show()
     }
 }

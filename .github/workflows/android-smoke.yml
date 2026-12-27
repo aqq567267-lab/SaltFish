@@ -53,6 +53,10 @@ jobs:
           adb shell dumpsys activity activities > activities.txt
           grep -E 'topResumedActivity|mResumedActivity' activities.txt | grep -F "$package/com.yunx.app.MainActivity"
           adb exec-out screencap -p > android-launch.png
+          adb shell uiautomator dump /sdcard/saltfish-screen.xml
+          adb pull /sdcard/saltfish-screen.xml screen.xml
+          grep -qF 'https://github.com/aqq567267-lab/SaltFish' screen.xml
+          grep -qF '独立修改版' screen.xml
       - uses: actions/upload-artifact@v4
         if: success()
         with:

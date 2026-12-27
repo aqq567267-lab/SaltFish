@@ -19,3 +19,7 @@ Copyright (C) 2026 tidain。原项目和第三方组件、图标、商标的权�
 ## Android v1.3.6
 
 Copyright (C) 2026 CYQawa 及其他贡献者。基于 [CYQawa/YunX](https://github.com/CYQawa/YunX/tree/ae85eb0354f12835edeb3ed219dff316bfadeb43) 独立开发。2026 年 12 月 27 日修改应用标识、主题、界面、数据库迁移、连接调度、续传判断、更新来源及支持入口。详见 [Android 说明](android/README.md) 和 [Android 许可证](android/LICENSE)。
+
+## Android v1.3.7
+
+2026 年 12 月 27 日修正首次启动的安全提示与复制链接，明确本版由独立维护者发布，并非上游官方版本。

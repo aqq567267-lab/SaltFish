@@ -2,7 +2,7 @@
 
 Android 7.0 及以上。正式安装包的应用 ID 为 `io.github.aqq567267lab.saltfish`，可以与上游应用共存。两者账号、下载队列和缓存相互隔离，安装后需自行登录。
 
-[下载 Android v1.3.6](https://github.com/aqq567267-lab/SaltFish/releases/download/v1.3.6/SaltFish-1.3.6-Android.apk) · [更新记录](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.6) · [Windows 版](../README.md)
+[下载 Android v1.3.7](https://github.com/aqq567267-lab/SaltFish/releases/download/v1.3.7/SaltFish-1.3.7-Android.apk) · [更新记录](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.7) · [Windows 版](../README.md)
 
 ## 下载调度
 

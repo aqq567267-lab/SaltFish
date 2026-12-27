@@ -10,10 +10,10 @@
 
 | 平台 | 安装文件 | 使用方式 |
 | --- | --- | --- |
-| Android 7.0 及以上 | [咸鱼快传 v1.3.6 APK](https://github.com/aqq567267-lab/SaltFish/releases/download/v1.3.6/SaltFish-1.3.6-Android.apk) | 下载 APK 后按系统提示安装 |
+| Android 7.0 及以上 | [咸鱼快传 v1.3.7 APK](https://github.com/aqq567267-lab/SaltFish/releases/download/v1.3.7/SaltFish-1.3.7-Android.apk) | 下载 APK 后按系统提示安装 |
 | Windows x64 | [咸鱼快传 v1.3.5 便携版](https://github.com/aqq567267-lab/SaltFish/releases/download/v1.3.5/SaltFish-1.3.5-Windows-x64.zip) | 完整解压后运行 SaltFish.exe |
 
-[Android 更新说明](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.6) · [Windows 更新说明](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.5) · [Android 构建与权限](android/README.md)
+[Android 更新说明](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.7) · [Windows 更新说明](https://github.com/aqq567267-lab/SaltFish/releases/tag/v1.3.5) · [Android 构建与权限](android/README.md)
 
 ## 这次优化了什么
 
